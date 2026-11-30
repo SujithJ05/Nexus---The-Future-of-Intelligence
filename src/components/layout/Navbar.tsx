@@ -66,7 +66,7 @@ export function Navbar() {
       >
         <nav
           aria-label="Primary"
-          className="flex items-center justify-between rounded-full border border-line bg-night/30 py-2 pl-5 pr-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-xl transition-[background-color,border-color] duration-500 sm:pl-6 sm:pr-3 [[data-scrolled=true]_&]:border-line-strong [[data-scrolled=true]_&]:bg-night/65"
+          className="flex items-center justify-between rounded-full border border-line-strong bg-midnight/80 py-2 pl-5 pr-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_10px_36px_-10px_rgb(0_0_0/0.85)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color] duration-500 sm:pl-6 sm:pr-3 [[data-scrolled=true]_&]:bg-night/90"
         >
           <Logo />
 

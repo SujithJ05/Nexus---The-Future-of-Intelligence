@@ -15,6 +15,10 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 const LenisContext = createContext<RefObject<Lenis | null> | null>(null);
 
+/** Long jumps (e.g. hero -> Explore) read better with a slow, symmetrical ease. */
+const ANCHOR_DURATION = 2;
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
 /**
  * Smooth scrolling via Lenis, driven by GSAP's ticker so Lenis and
  * ScrollTrigger share one requestAnimationFrame loop (no duplicate loops, no
@@ -40,7 +44,29 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     // Prevent GSAP from "catching up" after lag, which causes scroll jumps.
     gsap.ticker.lagSmoothing(0);
 
+    // In-page anchors glide through Lenis instead of jumping. Capture phase, so
+    // it runs before Next's <Link> (which skips events that are already
+    // default-prevented). Targets that don't exist yet are left alone.
+    const onAnchorClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (!(link instanceof HTMLAnchorElement) || link.target === "_blank") return;
+
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!target) return;
+
+      event.preventDefault();
+      lenis.scrollTo(target, { duration: ANCHOR_DURATION, easing: easeInOutCubic });
+      history.pushState(null, "", url.hash);
+    };
+    document.addEventListener("click", onAnchorClick, true);
+
     return () => {
+      document.removeEventListener("click", onAnchorClick, true);
       gsap.ticker.remove(tick);
       gsap.ticker.lagSmoothing(500, 33); // restore GSAP defaults
       lenis.off("scroll", ScrollTrigger.update);
