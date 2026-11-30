@@ -39,6 +39,16 @@
 
   /* Motion */
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-scroll-cue: scroll-cue 2.4s var(--ease-cinematic) infinite;
+
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(200%);
+    }
+  }
 }
 
 /* ==========================================================================

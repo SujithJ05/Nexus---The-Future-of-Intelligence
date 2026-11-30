@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { palette } from "@/config/theme";
 import { usePointerParallax } from "@/hooks/usePointerParallax";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { mulberry32 } from "@/lib/random";
 
 type StarfieldProps = {
   /** Star count on desktop. Mobile viewports use roughly a third. */
@@ -14,18 +15,6 @@ type StarfieldProps = {
   /** Minimum / maximum distance of stars from the origin. */
   radius?: [number, number];
 };
-
-/** Small deterministic PRNG so geometry generation is pure and reproducible. */
-function mulberry32(seed: number) {
-  let a = seed;
-  return () => {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** Soft round sprite so points render as glows, not hard squares. */
 function createStarTexture() {

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
+import { Navbar } from "@/components/layout/Navbar";
 import { Providers } from "@/components/providers/Providers";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -49,7 +50,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{"[data-reveal]{opacity:1!important}"}</style>
         </noscript>
-        <Providers>{children}</Providers>
+        <Providers>
+          <Navbar />
+          {children}
+        </Providers>
       </body>
     </html>
   );

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium",
+    "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium",
     "transition-[transform,box-shadow,background-color,border-color] duration-300 ease-cinematic",
     "active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50",
   ],
@@ -15,6 +15,8 @@ const buttonVariants = cva(
       variant: {
         primary:
           "bg-brand-gradient text-white shadow-glow-blue hover:shadow-glow-violet hover:-translate-y-0.5",
+        light:
+          "bg-foreground text-night shadow-[0_0_0_1px_rgb(255_255_255/0.25),0_12px_40px_-12px_rgb(139_92_246/0.55)] hover:bg-white hover:-translate-y-0.5",
         glass: "glass text-foreground hover:border-line-strong hover:-translate-y-0.5",
         ghost: "text-muted hover:text-foreground",
       },
